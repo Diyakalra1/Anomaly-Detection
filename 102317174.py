@@ -20,7 +20,7 @@ cat_cols = data.select_dtypes(include=['object']).columns
 data[num_cols] = data[num_cols].fillna(data[num_cols].mean())
 data[cat_cols] = data[cat_cols].fillna(data[cat_cols].mode().iloc[0])
 
-print("✅ Missing values after cleaning:")
+print(" Missing values after cleaning:")
 print(data.isnull().sum().sum(), "missing values left.")
 from pycaret.regression import *
 TARGET = 'CGPA'
@@ -40,7 +40,7 @@ for model_name in regression_models:
     model = create_model(model_name)
     r2_value = pull().loc['Mean', 'R2']
     results.append((model_name, r2_value))
-    print(f"✅ {model_name.upper()} → R² = {r2_value:.4f}")
+    print(f" {model_name.upper()} → R² = {r2_value:.4f}")
 r2_df = pd.DataFrame(results, columns=['Regression_Model', 'R2'])
 print("\n📈 R² Comparison Table:\n")
 print(r2_df.round(4))
@@ -66,18 +66,18 @@ for model_name in anomaly_models:
     clean_dfs[model_name] = clean_data
 
 # ==============================================
-# 📦 IMPORTS
+#  IMPORTS
 # ==============================================
 import pandas as pd
 from pycaret.regression import *
 TARGET = 'CGPA'
 
-# 🧮 RUN REGRESSION AND RECORD R²
+# RUN REGRESSION AND RECORD R²
 # ==============================================
 results = []  # to store (anomaly_model, reg_model, r2)
 
 for a_model, df in clean_dfs.items():
-    print(f"\n🧹 Running regression on data cleaned by {a_model.upper()}...")
+    print(f"\n Running regression on data cleaned by {a_model.upper()}...")
     
     
     
@@ -114,3 +114,4 @@ print(pivot_table)
 # pivot_table.to_csv("final_r2_comparison.csv", index=True)
 
 print(" File saved successfully as 'final_r2_comparison.csv'")
+
